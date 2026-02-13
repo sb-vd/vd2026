@@ -1,0 +1,273 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pacifico', cursive;
+}
+
+body {
+    background-color: #ffe6e6;
+    color: #cc0000;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    /* Prevents pull-to-refresh on mobile */
+    overscroll-behavior-y: contain; 
+}
+
+body::before {
+    content: "❤️ 💖 💕 💘 ❤️ 💖 💕 💘";
+    position: absolute;
+    top: -50px;
+    font-size: 2rem;
+    white-space: pre-wrap;
+    width: 100%;
+    animation: fall 15s linear infinite;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); }
+    100% { transform: translateY(110vh); }
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    transition: opacity 1s ease-in-out;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.8);
+    padding: 0 10px;
+}
+
+.bounce {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+.teddy {
+    width: 200px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+/* Envelope CSS */
+.envelope-wrapper {
+    cursor: pointer;
+    margin: 40px auto;
+    width: 300px;
+    height: 200px;
+    position: relative;
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff4d4d;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    border-top: 100px solid transparent;
+    border-right: 150px solid #cc0000;
+    border-bottom: 100px solid #cc0000;
+    border-left: 150px solid transparent;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    border-radius: 0 0 10px 10px;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    border-top: 100px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid #ff1a1a;
+    border-left: 150px solid #ff1a1a;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    border-radius: 0 0 10px 10px;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-top: 100px solid #ff4d4d;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid transparent;
+    border-left: 150px solid transparent;
+    z-index: 4;
+    transform-origin: top;
+    transition: transform 0.6s ease-in-out;
+}
+
+.letter {
+    position: absolute;
+    background: white;
+    width: 260px;
+    height: 180px;
+    top: 10px;
+    left: 20px;
+    border-radius: 10px;
+    z-index: 2;
+    transition: transform 0.8s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ff4d4d;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-100px);
+    z-index: 3;
+}
+
+.instruction {
+    font-size: 1.2rem;
+    color: #ff4d4d;
+    margin-top: 20px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 80px;
+}
+
+.btn {
+    font-size: 1.5rem;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s, background-color 0.2s;
+    touch-action: manipulation; /* Improves tap responsiveness */
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn.yes {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+.btn.yes:hover {
+    background-color: #cc0000;
+}
+
+.btn.no {
+    background-color: #ffffff;
+    color: #ff4d4d;
+}
+
+/* Slideshow & Finale CSS */
+.slide-image {
+    width: 90%;
+    max-width: 350px;
+    max-height: 40vh; /* Limits height so text fits on mobile */
+    object-fit: cover;
+    border-radius: 10px;
+    border: 8px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    margin-bottom: 15px;
+    transform: rotate(-2deg);
+}
+
+.slide-description-box {
+    background-color: white;
+    color: #cc0000;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 1.3rem;
+    margin: 0 auto 20px auto;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.joke-box {
+    background-color: #ffb3b3;
+    padding: 25px;
+    border-radius: 20px;
+    font-size: 1.6rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-top: 10px;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem; /* Smaller titles */
+    }
+    
+    .teddy {
+        width: 150px; /* Smaller GIFs */
+    }
+    
+    .btn {
+        font-size: 1.3rem;
+        padding: 8px 25px;
+    }
+    
+    .slide-description-box {
+        font-size: 1.1rem;
+        padding: 12px;
+    }
+    
+    .joke-box {
+        font-size: 1.3rem;
+        padding: 15px;
+    }
+    
+    /* Shrink the envelope slightly to prevent side scrolling */
+    .envelope-wrapper {
+        transform: scale(0.9);
+        margin: 20px auto;
+    }
+    
+    #step-4 h1 {
+        font-size: 2.5rem !important; /* Adjust finale title */
+    }
+}
